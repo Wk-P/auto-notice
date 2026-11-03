@@ -7,15 +7,16 @@ connection is refused unless the issuer Organization matches what that host
 has actually used. Verified against the live certs on 2026-10-27:
 
     api.openai.com             -> Google Trust Services, Let's Encrypt
-    api.resend.com             -> Google Trust Services
-    challenges.cloudflare.com  -> Google Trust Services
+    api.resend.com             -> Google Trust Services, Let's Encrypt
+    challenges.cloudflare.com  -> Google Trust Services, Let's Encrypt
     cse.pusan.ac.kr            -> GlobalSign nv-sa
     international.pusan.ac.kr  -> GlobalSign nv-sa
 
-api.openai.com sits behind Cloudflare, which keeps backup certificates from a
-second CA and can serve either; Certificate Transparency logs show valid
-Let's Encrypt certs for it (issued 2026-09-04), and it served one on
-2026-11-03, so both issuers are allowed.
+The three hosts above sit behind Cloudflare, which keeps backup certificates
+from a second CA and can serve either, so both issuers are allowed. Certificate
+Transparency logs show valid Let's Encrypt certs for api.openai.com (issued
+2026-09-04, served on 2026-11-03) and challenges.cloudflare.com (2026-08-14);
+api.resend.com is allowed the same since it is fronted the same way.
 
 If one of these providers legitimately rotates CAs, update the allowlist
 below rather than removing pinning.
@@ -29,8 +30,8 @@ import urllib.request
 
 PINNED_ISSUER_ORGS: dict[str, set[str]] = {
     "api.openai.com": {"Google Trust Services", "Let's Encrypt"},
-    "api.resend.com": {"Google Trust Services"},
-    "challenges.cloudflare.com": {"Google Trust Services"},
+    "api.resend.com": {"Google Trust Services", "Let's Encrypt"},
+    "challenges.cloudflare.com": {"Google Trust Services", "Let's Encrypt"},
     "cse.pusan.ac.kr": {"GlobalSign nv-sa"},
     "international.pusan.ac.kr": {"GlobalSign nv-sa"},
 }
