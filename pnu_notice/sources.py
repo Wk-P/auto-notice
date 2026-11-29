@@ -11,6 +11,8 @@ class Source:
     board_id: str
     page_url: str
     rss_url: str
+    # Overrides BACKFILL_START for a source added later, so it does not reach back to the original launch date.
+    backfill_start: str | None = None
 
 
 SOURCES: tuple[Source, ...] = (
@@ -29,6 +31,15 @@ SOURCES: tuple[Source, ...] = (
         "2058",
         "https://cse.pusan.ac.kr/cse/14227/subview.do",
         "https://cse.pusan.ac.kr/bbs/cse/2058/rssList.do?row=50",
+    ),
+    Source(
+        "cse_career",
+        "PNU CSE Career Notices",
+        "计算机系就业公告",
+        "2060",
+        "https://cse.pusan.ac.kr/cse/14234/subview.do",
+        "https://cse.pusan.ac.kr/bbs/cse/2060/rssList.do?row=50",
+        backfill_start="2026-10-29T00:00:00+09:00",
     ),
     Source(
         "international_student",

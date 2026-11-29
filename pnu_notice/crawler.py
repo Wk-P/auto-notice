@@ -297,7 +297,7 @@ class Crawler:
         return self._run(source, "incremental", historical=False)
 
     def run_backfill(self, source: Source) -> dict[str, int]:
-        boundary = parse_datetime(self.settings.backfill_start)
+        boundary = parse_datetime(source.backfill_start or self.settings.backfill_start)
         if not boundary:
             raise ValueError("BACKFILL_START is invalid")
 

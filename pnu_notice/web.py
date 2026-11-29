@@ -246,7 +246,7 @@ def home_page(view: View, deleted: bool = False, stats: dict | None = None) -> s
     <div class="due"><span>申请截止</span><b>10月12日 13:00</b></div>
     <p style="margin:10px 0 0;font-size:12px"><span class="tag blue">计算机大学院</span>查看学校原公告 →</p></div></section>
 
-    <div class="strip"><div><b>3 个</b><span>官方公告来源</span></div><div><b>{poll}</b><span>检查一次学校网站</span></div>
+    <div class="strip"><div><b>{len(SOURCES)} 个</b><span>官方公告来源</span></div><div><b>{poll}</b><span>检查一次学校网站</span></div>
     <div><b>4 小时内</b><span>工作日普通公告送达</span></div><div><b>中文摘要</b><span>每条都附学校原文链接</span></div></div>
 
     <h2 class="section-title">实际效果</h2><p class="section-sub">真实的网站和邮件截图</p>

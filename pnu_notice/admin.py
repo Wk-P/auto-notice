@@ -19,6 +19,7 @@ STATUS_LABELS = {"active": "接收中", "paused": "已暂停", "unsubscribed": "
                  "email_invalid": "邮箱无效"}
 STATUS_TONES = {"active": "green", "pending": "amber", "paused": "gray", "unsubscribed": "gray", "email_invalid": "red"}
 SOURCE_SHORT = {"cse_undergraduate": ("计算机本科", "blue"), "cse_graduate": ("计算机大学院", "purple"),
+                "cse_career": ("计算机就业", "indigo"),
                 "international_student": ("国际处", "teal")}
 IMPORTANCE = {"critical": ("紧急", "red"), "high": ("重要", "amber"), "normal": ("普通", "blue"), "low": ("低", "gray")}
 AI_STATES = {"completed": ("已分析", "green"), "failed": ("原文降级", "gray"), "pending": ("排队中", "amber"),
@@ -60,7 +61,7 @@ a{color:var(--brand);text-decoration:none}a:hover{text-decoration:underline}.she
 .source{padding:12px 0;border-bottom:1px solid #f0f2f5}.source:last-child{border-bottom:0;padding-bottom:0}.source:first-of-type{padding-top:0}
 .badge{display:inline-block;padding:2px 8px;border-radius:999px;font-size:12px;font-weight:600;white-space:nowrap}
 .green{background:#ecfdf3;color:#067647}.amber{background:#fffaeb;color:#b54708}.red{background:#fef3f2;color:#b42318}.blue{background:#eff8ff;color:#175cd3}
-.gray{background:#f2f4f7;color:#475467}.purple{background:#f4f3ff;color:#5925dc}.teal{background:#f0fdf9;color:#107569}
+.gray{background:#f2f4f7;color:#475467}.purple{background:#f4f3ff;color:#5925dc}.teal{background:#f0fdf9;color:#107569}.indigo{background:#eef4ff;color:#3538cd}
 .bar{height:8px;background:#eef1f6;border-radius:999px;overflow:hidden;display:flex;margin:10px 0 8px}.bar i{display:block;height:100%}.bar .done{background:#12b76a}.bar .fallback{background:#98a2b3}
 .notice{padding:12px 14px;border-radius:10px;margin-bottom:16px}.notice.red{border:1px solid #fda29b}.notice.green{border:1px solid #abefc6}
 .toolbar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:12px}.chips{display:flex;gap:6px;flex-wrap:wrap}
