@@ -3,6 +3,7 @@ from __future__ import annotations
 import html
 import json
 import math
+import re
 from datetime import datetime, time, timedelta
 from urllib.parse import urlencode
 
@@ -163,6 +164,10 @@ def _analysis(result_json: str | None) -> dict:
     return json.loads(result_json) if result_json else {}
 
 
+HTTP_REASONS = {403: "被拒绝访问", 404: "页面不存在", 429: "请求太频繁", 500: "服务器内部错误",
+                502: "网关错误", 503: "服务暂时不可用", 504: "网关超时"}
+
+
 def _explain(message: str | None) -> str:
     """Plain-language version of the common failures, so the overview reads without decoding raw errors."""
     message = message or ""
@@ -170,6 +175,11 @@ def _explain(message: str | None) -> str:
         return "OpenAI 余额不足（充值后自动恢复）"
     if "timed out" in message:
         return "请求超时：" + message[:100]
+    http = re.match(r"HTTP (\d{3}) for (\S+?):(?:\s|$)", message)
+    if http:
+        code, url = int(http.group(1)), http.group(2)
+        # The school sites answer with an nginx HTML page; the status code says everything the page does.
+        return f"HTTP {code} {HTTP_REASONS.get(code, '请求失败')} · {url}"
     return message[:140]
 
 

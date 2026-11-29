@@ -618,6 +618,13 @@ class PnuNoticeTests(unittest.TestCase):
         self.assertIn("抓取持续失败", mailer.sent[0][1])
         self.assertIn(SOURCES[0].display_name, mailer.sent[0][1])
 
+    def test_http_errors_are_explained_without_the_html_body(self):
+        from pnu_notice.admin import _explain
+        message = ("HTTP 503 for https://cse.pusan.ac.kr/bbs/cse/2058/rssList.do?row=50: <html>\r\n<head>"
+                   "<title>503 Service Temporarily Unavailable</title></head></html>")
+        self.assertEqual(_explain(message),
+                         "HTTP 503 服务暂时不可用 · https://cse.pusan.ac.kr/bbs/cse/2058/rssList.do?row=50")
+
 
 if __name__ == "__main__":
     unittest.main()
