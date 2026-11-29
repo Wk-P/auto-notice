@@ -215,9 +215,13 @@ def overview(db: Database, settings: Settings) -> tuple[str, str, str]:
                                (now,)).fetchone()[0]
         # Group by the start of the message too, so different failures of one component are not merged into one row.
         problems = conn.execute(
-            """SELECT component,COUNT(*) AS n,MAX(occurred_at) AS latest,MAX(error_message) AS message
-               FROM job_failures WHERE occurred_at>? GROUP BY component,
-               CASE WHEN error_message LIKE '%insufficient_quota%' THEN 'quota' ELSE substr(error_message,1,40) END
+            """SELECT g.*,
+               -- A list-crawl failure counts as recovered once that source has crawled successfully since.
+               (g.component='crawler' AND EXISTS(SELECT 1 FROM crawl_runs r WHERE r.source_key=g.source_key
+                  AND r.status IN ('completed','partial') AND r.started_at>g.latest)) AS recovered
+               FROM (SELECT component,source_key,COUNT(*) AS n,MAX(occurred_at) AS latest,MAX(error_message) AS message
+                     FROM job_failures WHERE occurred_at>? GROUP BY component,COALESCE(source_key,''),
+                     CASE WHEN error_message LIKE '%insufficient_quota%' THEN 'quota' ELSE substr(error_message,1,40) END) g
                ORDER BY latest DESC LIMIT 8""",
             (iso_utc(now_utc() - timedelta(hours=24)),)).fetchall()
 
@@ -286,9 +290,11 @@ def overview(db: Database, settings: Settings) -> tuple[str, str, str]:
                      f'低优先级每周{weekday} {settings.weekly_digest_hour}:00。</p>')
 
     if problems:
+        RECOVERED = '<span class="dot ok"></span> 已恢复 · '
         rows = "".join(
             f'<tr><td class="nowrap">{COMPONENTS.get(row["component"], esc(row["component"]))}</td><td class="nowrap">{row["n"]} 次</td>'
-            f'<td class="nowrap">{ago(row["latest"])}</td><td class="small muted">{esc(_explain(row["message"]))}</td></tr>'
+            f'<td class="nowrap">{ago(row["latest"])}</td><td class="small muted">'
+            f'{RECOVERED if row["recovered"] else ""}{esc(_explain(row["message"]))}</td></tr>'
             for row in problems)
         problems_html = f'<div class="tablebox"><table><thead><tr><th>类型</th><th>次数</th><th>最近</th><th>最近一次的信息</th></tr></thead><tbody>{rows}</tbody></table></div>'
     else:
